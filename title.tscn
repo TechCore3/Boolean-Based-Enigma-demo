@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://cb4be2l7y7gpf"]
+
+[ext_resource type="Script" uid="uid://8evu0ijm0cdu" path="res://scripts/title.gd" id="1_y7k74"]
+
+[node name="title" type="Control" unique_id=864452272]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 384.0
+offset_bottom = 216.0
+script = ExtResource("1_y7k74")
+
+[node name="Label" type="Label" parent="." unique_id=826846648]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.15885416
+anchor_top = 0.115740776
+anchor_right = 0.84688663
+anchor_bottom = 0.30352685
+offset_right = 66.79553
+offset_bottom = 1.4382095
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.7982008, 0.9657567)
+theme_override_font_sizes/font_size = 30
+text = "Boolean-Based Enigma"
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="start" type="Button" parent="." unique_id=1897289879]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -21.5
+offset_top = -15.0
+offset_right = 21.5
+offset_bottom = 15.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.8791583, 0.7684)
+theme_override_font_sizes/font_size = 15
+text = "start"
+
+[node name="quit" type="Button" parent="." unique_id=2120270795]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = 18.000008
+offset_right = 17.0
+offset_bottom = 48.00003
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.9698407, 0.7813621)
+theme_override_font_sizes/font_size = 15
+text = "quit"
+
+[connection signal="pressed" from="start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="quit" to="." method="_on_quit_pressed"]
