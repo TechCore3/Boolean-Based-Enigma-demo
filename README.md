@@ -1,4 +1,4 @@
-# [Boolean-Based Enigma] (Demo)
+# Boolean-Based Enigma (Demo)
 
 Solve puzzles to uncover who you are and why you're here while a cheeky narrator does his best to guide you through the process.
 
