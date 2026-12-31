@@ -1,7 +1,6 @@
 [gd_scene format=4 uid="uid://co0ijk4uph7l4"]
 
 [ext_resource type="Script" uid="uid://rvdii4ey3773" path="res://scripts/character_body_2d.gd" id="1_u52ul"]
-[ext_resource type="Script" uid="uid://dtwcqx77y1o4f" path="res://scripts/dialogue/interact.gd" id="2_8cye3"]
 [ext_resource type="Script" uid="uid://b015n0r8xfab7" path="res://scripts/dialogue/control.gd" id="3_2orkt"]
 [ext_resource type="Script" uid="uid://dgdnb6xd71a06" path="res://scripts/camera/top.gd" id="3_i2t4f"]
 [ext_resource type="Script" uid="uid://rvaoauom61ej" path="res://scripts/dialogue/dialoguehitbox.gd" id="4_0b4ue"]
@@ -16,7 +15,9 @@
 [ext_resource type="Script" uid="uid://dxbwbs675lnfk" path="res://scripts/dialogue/name.gd" id="9_v5j5c"]
 [ext_resource type="Script" uid="uid://o3jyw26d7gh8" path="res://scripts/lever.gd" id="16_4c15r"]
 [ext_resource type="Texture2D" uid="uid://uxxxwj6j83nn" path="res://assets/devtextures/24px.svg" id="16_5pxul"]
+[ext_resource type="Script" uid="uid://c7e0k3jkwryce" path="res://scripts/puzzles/demopuzzle.gd" id="16_ait7k"]
 [ext_resource type="Texture2D" uid="uid://c4hwfr38iemho" path="res://assets/leverneutral.png" id="16_fedht"]
+[ext_resource type="Script" uid="uid://bedx7jwkjkg2b" path="res://scripts/puzzles/winner.gd" id="18_4c15r"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fedht"]
 size = Vector2(10, 24)
@@ -187,7 +188,7 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h6smj"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_oi3di"]
-size = Vector2(34.35254, 529.98364)
+size = Vector2(34.35254, 46.900177)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5pxul"]
 texture = ExtResource("16_5pxul")
@@ -241,13 +242,13 @@ metadata/_aseprite_wizard_source_file_hash_ = "fa16d32aec703a77a2f15dabd550f8ad"
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1716968380]
 
 [node name="interact" type="Label" parent="CanvasLayer" unique_id=1725757136]
-offset_left = 124.0
-offset_top = 51.0
-offset_right = 284.0
-offset_bottom = 74.0
+visible = false
+offset_left = 151.0
+offset_top = 62.0
+offset_right = 311.0
+offset_bottom = 85.0
 theme_override_font_sizes/font_size = 8
 text = "Press \"A\" to interact."
-script = ExtResource("2_8cye3")
 
 [node name="Control" type="Control" parent="CanvasLayer" unique_id=1719882061]
 visible = false
@@ -355,7 +356,7 @@ shape = SubResource("RectangleShape2D_h6smj")
 position = Vector2(-145, -11)
 
 [node name="first" type="AnimatableBody2D" parent="speech" unique_id=1303161218]
-position = Vector2(429, 17)
+position = Vector2(360, -15)
 scale = Vector2(0.3669052, 0.3353458)
 
 [node name="Area2D" type="Area2D" parent="speech/first" unique_id=1444500855]
@@ -363,27 +364,52 @@ position = Vector2(-4, 4)
 script = ExtResource("4_0b4ue")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="speech/first/Area2D" unique_id=199578648]
-position = Vector2(-135.82373, -72.9918)
+position = Vector2(143.00043, 100.369865)
 scale = Vector2(1, 0.9999999)
 shape = SubResource("RectangleShape2D_oi3di")
 
-[node name="objects" type="Node2D" parent="." unique_id=1488525988]
+[node name="ColorRect" type="ColorRect" parent="speech/first" unique_id=1775316671]
+offset_left = 122.6474
+offset_top = 83.495895
+offset_right = 162.6474
+offset_bottom = 123.495895
+
+[node name="Label" type="Label" parent="speech" unique_id=821795595]
+offset_left = 425.0
+offset_top = 5.0
+offset_right = 707.0
+offset_bottom = 28.0
+text = "<===  Touch for dialogue system test"
 
 [node name="solid" type="TileMapLayer" parent="." unique_id=721024721]
-tile_map_data = PackedByteArray("AAD//wEAAQAAAAAAAAAAAAEAAQAAAAAAAAABAAEAAQAAAAAAAAACAAEAAQAAAAAAAAADAAEAAQAAAAAAAAAEAAEAAQAAAAAAAAD8/wEAAQAAAAAAAAD9/wEAAQAAAAAAAAD+/wEAAQAAAAAAAAAFAAIAAQAAAAAAAAAGAAIAAQAAAAAAAAAGAAMAAQAAAAAAAAAFAAMAAQAAAAAAAAAEAAMAAQAAAAAAAAADAAMAAQAAAAAAAAACAAMAAQAAAAAAAAABAAMAAQAAAAAAAAAAAAMAAQAAAAAAAAD//wMAAQAAAAAAAAD+/wMAAQAAAAAAAAD9/wMAAQAAAAAAAAD8/wMAAQAAAAAAAAD7/wIAAQAAAAAAAAD6/wIAAQAAAAAAAAD4/wMAAQAAAAAAAAD5/wMAAQAAAAAAAAD6/wMAAQAAAAAAAAD7/wMAAQAAAAAAAAD+/wIAAQAAAAAAAAD//wIAAQAAAAAAAAAAAAIAAQAAAAAAAAABAAIAAQAAAAAAAAACAAIAAQAAAAAAAAADAAIAAQAAAAAAAAAEAAIAAQAAAAAAAAD9/wIAAQAAAAAAAAD8/wIAAQAAAAAAAAD5/wQAAQAAAAAAAAD4/wQAAQAAAAAAAAD6/wQAAQAAAAAAAAD7/wQAAQAAAAAAAAD8/wQAAQAAAAAAAAD9/wQAAQAAAAAAAAD+/wQAAQAAAAAAAAD//wQAAQAAAAAAAAAAAAQAAQAAAAAAAAABAAQAAQAAAAAAAAACAAQAAQAAAAAAAAADAAQAAQAAAAAAAAAEAAQAAQAAAAAAAAAFAAQAAQAAAAAAAAAGAAQAAQAAAAAAAAAHAAQAAQAAAAAAAAAHAAMAAQAAAAAAAAAJAAMAAQAAAAAAAAAKAAMAAQAAAAAAAAALAAMAAQAAAAAAAAAMAAMAAQAAAAAAAAANAAMAAQAAAAAAAAAOAAMAAQAAAAAAAAAPAAMAAQAAAAAAAAAQAAMAAQAAAAAAAAARAAMAAQAAAAAAAAASAAMAAQAAAAAAAAATAAMAAQAAAAAAAAAUAAMAAQAAAAAAAAAVAAMAAQAAAAAAAAAIAAMAAQAAAAAAAAAIAAQAAQAAAAAAAAAJAAQAAQAAAAAAAAAKAAQAAQAAAAAAAAALAAQAAQAAAAAAAAAMAAQAAQAAAAAAAAANAAQAAQAAAAAAAAAOAAQAAQAAAAAAAAAPAAQAAQAAAAAAAAAQAAQAAQAAAAAAAAARAAQAAQAAAAAAAAASAAQAAQAAAAAAAAATAAQAAQAAAAAAAAAUAAQAAQAAAAAAAAAVAAQAAQAAAAAAAAAWAAQAAQAAAAAAAAAWAAMAAQAAAAAAAAAXAAMAAQAAAAAAAAAYAAMAAQAAAAAAAAAZAAMAAQAAAAAAAAAaAAMAAQAAAAAAAAAbAAMAAQAAAAAAAAAcAAMAAQAAAAAAAAAdAAMAAQAAAAAAAAAeAAMAAQAAAAAAAAAfAAMAAQAAAAAAAAAgAAMAAQAAAAAAAAAhAAMAAQAAAAAAAAAiAAMAAQAAAAAAAAAfAAQAAQAAAAAAAAAeAAQAAQAAAAAAAAAdAAQAAQAAAAAAAAAcAAQAAQAAAAAAAAAbAAQAAQAAAAAAAAAaAAQAAQAAAAAAAAAZAAQAAQAAAAAAAAAYAAQAAQAAAAAAAAAXAAQAAQAAAAAAAAAgAAQAAQAAAAAAAAAhAAQAAQAAAAAAAAAiAAQAAQAAAAAAAAA=")
+position = Vector2(-41, 3)
+tile_map_data = PackedByteArray("AAD//wEAAQAAAAAAAAAAAAEAAQAAAAAAAAABAAEAAQAAAAAAAAACAAEAAQAAAAAAAAADAAEAAQAAAAAAAAAEAAEAAQAAAAAAAAD8/wEAAQAAAAAAAAD9/wEAAQAAAAAAAAD+/wEAAQAAAAAAAAAFAAIAAQAAAAAAAAAGAAIAAQAAAAAAAAAGAAMAAQAAAAAAAAAFAAMAAQAAAAAAAAAEAAMAAQAAAAAAAAADAAMAAQAAAAAAAAACAAMAAQAAAAAAAAABAAMAAQAAAAAAAAAAAAMAAQAAAAAAAAD//wMAAQAAAAAAAAD+/wMAAQAAAAAAAAD9/wMAAQAAAAAAAAD8/wMAAQAAAAAAAAD7/wIAAQAAAAAAAAD6/wIAAQAAAAAAAAD4/wMAAQAAAAAAAAD5/wMAAQAAAAAAAAD6/wMAAQAAAAAAAAD7/wMAAQAAAAAAAAD+/wIAAQAAAAAAAAD//wIAAQAAAAAAAAAAAAIAAQAAAAAAAAABAAIAAQAAAAAAAAACAAIAAQAAAAAAAAADAAIAAQAAAAAAAAAEAAIAAQAAAAAAAAD9/wIAAQAAAAAAAAD8/wIAAQAAAAAAAAD5/wQAAQAAAAAAAAD4/wQAAQAAAAAAAAD6/wQAAQAAAAAAAAD7/wQAAQAAAAAAAAD8/wQAAQAAAAAAAAD9/wQAAQAAAAAAAAD+/wQAAQAAAAAAAAD//wQAAQAAAAAAAAAAAAQAAQAAAAAAAAABAAQAAQAAAAAAAAACAAQAAQAAAAAAAAADAAQAAQAAAAAAAAAEAAQAAQAAAAAAAAAFAAQAAQAAAAAAAAAGAAQAAQAAAAAAAAAHAAQAAQAAAAAAAAAHAAMAAQAAAAAAAAAJAAMAAQAAAAAAAAAKAAMAAQAAAAAAAAALAAMAAQAAAAAAAAAMAAMAAQAAAAAAAAANAAMAAQAAAAAAAAAOAAMAAQAAAAAAAAAPAAMAAQAAAAAAAAAQAAMAAQAAAAAAAAARAAMAAQAAAAAAAAASAAMAAQAAAAAAAAATAAMAAQAAAAAAAAAUAAMAAQAAAAAAAAAVAAMAAQAAAAAAAAAIAAMAAQAAAAAAAAAIAAQAAQAAAAAAAAAJAAQAAQAAAAAAAAAKAAQAAQAAAAAAAAALAAQAAQAAAAAAAAAMAAQAAQAAAAAAAAANAAQAAQAAAAAAAAAOAAQAAQAAAAAAAAAPAAQAAQAAAAAAAAAQAAQAAQAAAAAAAAARAAQAAQAAAAAAAAASAAQAAQAAAAAAAAATAAQAAQAAAAAAAAAUAAQAAQAAAAAAAAAVAAQAAQAAAAAAAAAWAAQAAQAAAAAAAAAWAAMAAQAAAAAAAAAXAAMAAQAAAAAAAAAYAAMAAQAAAAAAAAAZAAMAAQAAAAAAAAAaAAMAAQAAAAAAAAAbAAMAAQAAAAAAAAAcAAMAAQAAAAAAAAAdAAMAAQAAAAAAAAAeAAMAAQAAAAAAAAAfAAMAAQAAAAAAAAAgAAMAAQAAAAAAAAAhAAMAAQAAAAAAAAAiAAMAAQAAAAAAAAAfAAQAAQAAAAAAAAAeAAQAAQAAAAAAAAAdAAQAAQAAAAAAAAAcAAQAAQAAAAAAAAAbAAQAAQAAAAAAAAAaAAQAAQAAAAAAAAAZAAQAAQAAAAAAAAAYAAQAAQAAAAAAAAAXAAQAAQAAAAAAAAAgAAQAAQAAAAAAAAAhAAQAAQAAAAAAAAAiAAQAAQAAAAAAAAD3/wMAAQAAAAAAAAD2/wMAAQAAAAAAAAD1/wMAAQAAAAAAAAD0/wMAAQAAAAAAAADz/wMAAQAAAAAAAADy/wMAAQAAAAAAAADx/wMAAQAAAAAAAADw/wMAAQAAAAAAAADv/wMAAQAAAAAAAADu/wMAAQAAAAAAAADt/wMAAQAAAAAAAADs/wMAAQAAAAAAAADr/wMAAQAAAAAAAADq/wMAAQAAAAAAAADp/wMAAQAAAAAAAADo/wMAAQAAAAAAAADn/wMAAQAAAAAAAADm/wMAAQAAAAAAAADl/wMAAQAAAAAAAADk/wMAAQAAAAAAAADj/wMAAQAAAAAAAADi/wMAAQAAAAAAAAD3/wQAAQAAAAAAAAD2/wQAAQAAAAAAAAD1/wQAAQAAAAAAAAD0/wQAAQAAAAAAAADz/wQAAQAAAAAAAADy/wQAAQAAAAAAAADx/wQAAQAAAAAAAADw/wQAAQAAAAAAAADv/wQAAQAAAAAAAADu/wQAAQAAAAAAAADt/wQAAQAAAAAAAADs/wQAAQAAAAAAAADr/wQAAQAAAAAAAADq/wQAAQAAAAAAAADp/wQAAQAAAAAAAADo/wQAAQAAAAAAAADn/wQAAQAAAAAAAADm/wQAAQAAAAAAAADl/wQAAQAAAAAAAADk/wQAAQAAAAAAAADj/wQAAQAAAAAAAADi/wQAAQAAAAAAAADi//n/AQAAAAAAAADi//r/AQAAAAAAAADi//v/AQAAAAAAAADi//z/AQAAAAAAAADh//z/AQAAAAAAAADh//3/AQAAAAAAAADh//7/AQAAAAAAAADh////AQAAAAAAAADh/wAAAQAAAAAAAADi/wAAAQAAAAAAAADi/wEAAQAAAAAAAADi/wIAAQAAAAAAAADi//3/AQAAAAAAAADi//7/AQAAAAAAAADi////AQAAAAAAAADj//7/AQAAAAAAAADj//z/AQAAAAAAAADj//v/AQAAAAAAAADj//3/AQAAAAAAAADj/wAAAQAAAAAAAADj/wEAAQAAAAAAAADj/wIAAQAAAAAAAADj////AQAAAAAAAADj//r/AQAAAAAAAAA=")
 tile_set = SubResource("TileSet_nb2fb")
 
-[node name="interactable" type="Node2D" parent="." unique_id=8709906]
+[node name="puzzlemanager" type="Node2D" parent="." unique_id=8709906]
 
-[node name="Area2D" type="Area2D" parent="interactable" unique_id=2052827092]
-position = Vector2(94, -2)
+[node name="Label" type="Label" parent="puzzlemanager" unique_id=180789924]
+offset_left = -71.0
+offset_top = -88.0
+offset_right = 72.0
+offset_bottom = -39.0
+text = "<=== Puzzle test
+Dialogue test ===>"
+
+[node name="demopuzzle" type="Node" parent="puzzlemanager" unique_id=1647143862]
+script = ExtResource("16_ait7k")
+
+[node name="levers" type="Node" parent="puzzlemanager/demopuzzle" unique_id=2042789292]
+
+[node name="lever1" type="Area2D" parent="puzzlemanager/demopuzzle/levers" unique_id=2052827092]
+position = Vector2(-336, 47)
 script = ExtResource("16_4c15r")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="interactable/Area2D" unique_id=1052867659]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="puzzlemanager/demopuzzle/levers/lever1" unique_id=1052867659]
 position = Vector2(2, 3)
 shape = SubResource("RectangleShape2D_v5j5c")
 
-[node name="TextureRect" type="TextureRect" parent="interactable/Area2D" unique_id=2083565309]
+[node name="TextureRect" type="TextureRect" parent="puzzlemanager/demopuzzle/levers/lever1" unique_id=2083565309]
 z_as_relative = false
 offset_left = -2.0
 offset_top = -3.0
@@ -391,3 +417,52 @@ offset_right = 5.0
 offset_bottom = 7.0
 texture = ExtResource("16_fedht")
 stretch_mode = 2
+
+[node name="lever2" type="Area2D" parent="puzzlemanager/demopuzzle/levers" unique_id=1342084305]
+position = Vector2(-390, 47)
+script = ExtResource("16_4c15r")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="puzzlemanager/demopuzzle/levers/lever2" unique_id=925411440]
+position = Vector2(2, 3)
+shape = SubResource("RectangleShape2D_v5j5c")
+
+[node name="TextureRect" type="TextureRect" parent="puzzlemanager/demopuzzle/levers/lever2" unique_id=1146847429]
+z_as_relative = false
+offset_left = -2.0
+offset_top = -3.0
+offset_right = 5.0
+offset_bottom = 7.0
+texture = ExtResource("16_fedht")
+stretch_mode = 2
+
+[node name="lever3" type="Area2D" parent="puzzlemanager/demopuzzle/levers" unique_id=1005228603]
+position = Vector2(-510, 46)
+script = ExtResource("16_4c15r")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="puzzlemanager/demopuzzle/levers/lever3" unique_id=1758342637]
+position = Vector2(2, 3)
+shape = SubResource("RectangleShape2D_v5j5c")
+
+[node name="TextureRect" type="TextureRect" parent="puzzlemanager/demopuzzle/levers/lever3" unique_id=1887830631]
+z_as_relative = false
+offset_left = -2.0
+offset_top = -3.0
+offset_right = 5.0
+offset_bottom = 7.0
+texture = ExtResource("16_fedht")
+stretch_mode = 2
+
+[node name="instruction" type="Label" parent="puzzlemanager/demopuzzle" unique_id=632350988]
+offset_left = -494.0
+offset_top = -23.0
+offset_right = -364.0
+text = "C XOR ( B AND A)"
+
+[node name="winner" type="Label" parent="puzzlemanager/demopuzzle" unique_id=1321970084]
+visible = false
+offset_left = -486.0
+offset_top = 4.0
+offset_right = -369.0
+offset_bottom = 27.0
+text = "you are winner"
+script = ExtResource("18_4c15r")

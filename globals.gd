@@ -4,6 +4,8 @@ const LEVER_ON = preload("res://assets/leveron.png")
 const LEVER_OFF = preload("res://assets/leveroff.png")
 const LEVER_NEUTRAL = preload("res://assets/leverneutral.png")
 
+var current_puzzle: String = ""
+var puzzle_completed: bool = false
 #DIALOGUE VARS START
 var can_interact: bool = false
 var file_needed: String = ""
