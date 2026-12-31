@@ -2,8 +2,8 @@
 .godot/
 /android/
 
-/builds/
-builds
-builds/
-builds/* 
+/build/
+build
+build/
+build/* 
 
