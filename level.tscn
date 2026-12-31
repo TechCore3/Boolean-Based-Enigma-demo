@@ -14,7 +14,9 @@
 [ext_resource type="Script" uid="uid://cgb1udwyr36cu" path="res://scripts/camera/bottom.gd" id="6_8cye3"]
 [ext_resource type="Script" uid="uid://c5kqc7oivlava" path="res://scripts/dialogue/quit.gd" id="6_h6smj"]
 [ext_resource type="Script" uid="uid://dxbwbs675lnfk" path="res://scripts/dialogue/name.gd" id="9_v5j5c"]
+[ext_resource type="Script" uid="uid://o3jyw26d7gh8" path="res://scripts/lever.gd" id="16_4c15r"]
 [ext_resource type="Texture2D" uid="uid://uxxxwj6j83nn" path="res://assets/devtextures/24px.svg" id="16_5pxul"]
+[ext_resource type="Texture2D" uid="uid://c4hwfr38iemho" path="res://assets/leverneutral.png" id="16_fedht"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fedht"]
 size = Vector2(10, 24)
@@ -198,6 +200,9 @@ tile_size = Vector2i(24, 24)
 physics_layer_0/collision_layer = 1
 sources/1 = SubResource("TileSetAtlasSource_5pxul")
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v5j5c"]
+size = Vector2(22, 30)
+
 [node name="level" type="Node" unique_id=541181274]
 
 [node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=1359523655]
@@ -209,6 +214,8 @@ position = Vector2(18, 49)
 shape = SubResource("RectangleShape2D_fedht")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CharacterBody2D" unique_id=1986505802]
+z_index = 1
+z_as_relative = false
 texture_filter = 1
 position = Vector2(18, 46)
 sprite_frames = SubResource("SpriteFrames_samc1")
@@ -234,10 +241,10 @@ metadata/_aseprite_wizard_source_file_hash_ = "fa16d32aec703a77a2f15dabd550f8ad"
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1716968380]
 
 [node name="interact" type="Label" parent="CanvasLayer" unique_id=1725757136]
-offset_left = 125.0
-offset_top = 138.0
-offset_right = 285.0
-offset_bottom = 161.0
+offset_left = 124.0
+offset_top = 51.0
+offset_right = 284.0
+offset_bottom = 74.0
 theme_override_font_sizes/font_size = 8
 text = "Press \"A\" to interact."
 script = ExtResource("2_8cye3")
@@ -365,3 +372,22 @@ shape = SubResource("RectangleShape2D_oi3di")
 [node name="solid" type="TileMapLayer" parent="." unique_id=721024721]
 tile_map_data = PackedByteArray("AAD//wEAAQAAAAAAAAAAAAEAAQAAAAAAAAABAAEAAQAAAAAAAAACAAEAAQAAAAAAAAADAAEAAQAAAAAAAAAEAAEAAQAAAAAAAAD8/wEAAQAAAAAAAAD9/wEAAQAAAAAAAAD+/wEAAQAAAAAAAAAFAAIAAQAAAAAAAAAGAAIAAQAAAAAAAAAGAAMAAQAAAAAAAAAFAAMAAQAAAAAAAAAEAAMAAQAAAAAAAAADAAMAAQAAAAAAAAACAAMAAQAAAAAAAAABAAMAAQAAAAAAAAAAAAMAAQAAAAAAAAD//wMAAQAAAAAAAAD+/wMAAQAAAAAAAAD9/wMAAQAAAAAAAAD8/wMAAQAAAAAAAAD7/wIAAQAAAAAAAAD6/wIAAQAAAAAAAAD4/wMAAQAAAAAAAAD5/wMAAQAAAAAAAAD6/wMAAQAAAAAAAAD7/wMAAQAAAAAAAAD+/wIAAQAAAAAAAAD//wIAAQAAAAAAAAAAAAIAAQAAAAAAAAABAAIAAQAAAAAAAAACAAIAAQAAAAAAAAADAAIAAQAAAAAAAAAEAAIAAQAAAAAAAAD9/wIAAQAAAAAAAAD8/wIAAQAAAAAAAAD5/wQAAQAAAAAAAAD4/wQAAQAAAAAAAAD6/wQAAQAAAAAAAAD7/wQAAQAAAAAAAAD8/wQAAQAAAAAAAAD9/wQAAQAAAAAAAAD+/wQAAQAAAAAAAAD//wQAAQAAAAAAAAAAAAQAAQAAAAAAAAABAAQAAQAAAAAAAAACAAQAAQAAAAAAAAADAAQAAQAAAAAAAAAEAAQAAQAAAAAAAAAFAAQAAQAAAAAAAAAGAAQAAQAAAAAAAAAHAAQAAQAAAAAAAAAHAAMAAQAAAAAAAAAJAAMAAQAAAAAAAAAKAAMAAQAAAAAAAAALAAMAAQAAAAAAAAAMAAMAAQAAAAAAAAANAAMAAQAAAAAAAAAOAAMAAQAAAAAAAAAPAAMAAQAAAAAAAAAQAAMAAQAAAAAAAAARAAMAAQAAAAAAAAASAAMAAQAAAAAAAAATAAMAAQAAAAAAAAAUAAMAAQAAAAAAAAAVAAMAAQAAAAAAAAAIAAMAAQAAAAAAAAAIAAQAAQAAAAAAAAAJAAQAAQAAAAAAAAAKAAQAAQAAAAAAAAALAAQAAQAAAAAAAAAMAAQAAQAAAAAAAAANAAQAAQAAAAAAAAAOAAQAAQAAAAAAAAAPAAQAAQAAAAAAAAAQAAQAAQAAAAAAAAARAAQAAQAAAAAAAAASAAQAAQAAAAAAAAATAAQAAQAAAAAAAAAUAAQAAQAAAAAAAAAVAAQAAQAAAAAAAAAWAAQAAQAAAAAAAAAWAAMAAQAAAAAAAAAXAAMAAQAAAAAAAAAYAAMAAQAAAAAAAAAZAAMAAQAAAAAAAAAaAAMAAQAAAAAAAAAbAAMAAQAAAAAAAAAcAAMAAQAAAAAAAAAdAAMAAQAAAAAAAAAeAAMAAQAAAAAAAAAfAAMAAQAAAAAAAAAgAAMAAQAAAAAAAAAhAAMAAQAAAAAAAAAiAAMAAQAAAAAAAAAfAAQAAQAAAAAAAAAeAAQAAQAAAAAAAAAdAAQAAQAAAAAAAAAcAAQAAQAAAAAAAAAbAAQAAQAAAAAAAAAaAAQAAQAAAAAAAAAZAAQAAQAAAAAAAAAYAAQAAQAAAAAAAAAXAAQAAQAAAAAAAAAgAAQAAQAAAAAAAAAhAAQAAQAAAAAAAAAiAAQAAQAAAAAAAAA=")
 tile_set = SubResource("TileSet_nb2fb")
+
+[node name="interactable" type="Node2D" parent="." unique_id=8709906]
+
+[node name="Area2D" type="Area2D" parent="interactable" unique_id=2052827092]
+position = Vector2(94, -2)
+script = ExtResource("16_4c15r")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="interactable/Area2D" unique_id=1052867659]
+position = Vector2(2, 3)
+shape = SubResource("RectangleShape2D_v5j5c")
+
+[node name="TextureRect" type="TextureRect" parent="interactable/Area2D" unique_id=2083565309]
+z_as_relative = false
+offset_left = -2.0
+offset_top = -3.0
+offset_right = 5.0
+offset_bottom = 7.0
+texture = ExtResource("16_fedht")
+stretch_mode = 2

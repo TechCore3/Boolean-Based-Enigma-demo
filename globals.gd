@@ -1,5 +1,9 @@
 extends Node
 
+const LEVER_ON = preload("res://assets/leveron.png")
+const LEVER_OFF = preload("res://assets/leveroff.png")
+const LEVER_NEUTRAL = preload("res://assets/leverneutral.png")
+
 #DIALOGUE VARS START
 var can_interact: bool = false
 var file_needed: String = ""
@@ -16,64 +20,64 @@ var wait2: int #  the total waiting time (in ms) is  wait1 * 10^wait2
 #DIALOGUE VARS END
 
 func _initiate_dialog():
-	Globals.text_box_open = true
-	Globals.can_interact = false
-	var content = _read_file(Globals.file_needed)
-	Globals.text_box_control_visible = true
+	text_box_open = true
+	can_interact = false
+	var content = _read_file(file_needed)
+	text_box_control_visible = true
 	for character in content:
-		if Globals.skipping == 2:
-			Globals.wait1 = int(character)
-			Globals.skipping -= 1
+		if skipping == 2:
+			wait1 = int(character)
+			skipping -= 1
 			continue
-		if Globals.skipping == 1:
-			Globals.wait2 = int(character)
-			var waiting_time = Globals.wait1 * pow(10, Globals.wait2) / 1000.0
+		if skipping == 1:
+			wait2 = int(character)
+			var waiting_time = wait1 * pow(10, wait2) / 1000.0
 			await get_tree().create_timer(waiting_time).timeout
-			Globals.skipping = 0
-			Globals.text_box_content = ""
+			skipping = 0
+			text_box_content = ""
 			continue
-		if Globals.skipping == -1:
+		if skipping == -1:
 			var waiting_time = int(character) / 10.0
 			await get_tree().create_timer(waiting_time).timeout
-			Globals.skipping = 0 
+			skipping = 0 
 			continue
 		if character == "[":
-			Globals.text_box_content = ""
-			Globals.can_interact = false
-			Globals.quit_visible = false
-			Globals.text_box_control_visible = false
-			Globals.text_box_open = false
+			text_box_content = ""
+			can_interact = false
+			quit_visible = false
+			text_box_control_visible = false
+			text_box_open = false
 			return
 		if character == '}':
-			Globals.skipping = -1
+			skipping = -1
 			continue
 		if character == "]":
-			Globals.press_to_continue_visible = true
+			press_to_continue_visible = true
 			var choice := await _wait_for_choice()
-			Globals.text_box_content = ""
-			Globals.press_to_continue_visible = false
+			text_box_content = ""
+			press_to_continue_visible = false
 			if choice == "leave":
-				Globals.text_box_content = ""
-				Globals.can_interact = false
-				Globals.quit_visible = false
-				Globals.text_box_control_visible = false
-				Globals.text_box_open = false
+				text_box_content = ""
+				can_interact = false
+				quit_visible = false
+				text_box_control_visible = false
+				text_box_open = false
 				return
 			continue
 		if character == "|":
-			Globals.skipping = 2
+			skipping = 2
 			continue
-		Globals.text_box_content += character
+		text_box_content += character
 		await get_tree().create_timer(0.02).timeout
-	Globals.quit_visible = true
+	quit_visible = true
 	while true:
 		await get_tree().process_frame
 		if Input.is_action_just_pressed("leave"):
-			Globals.text_box_content = ""
-			Globals.can_interact = true
-			Globals.quit_visible = false
-			Globals.text_box_control_visible = false
-			Globals.text_box_open = false
+			text_box_content = ""
+			can_interact = true
+			quit_visible = false
+			text_box_control_visible = false
+			text_box_open = false
 			return
 			
 			
