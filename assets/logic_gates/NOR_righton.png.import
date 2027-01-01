@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://btncyqjj0tgul"
-path="res://.godot/imported/pixil-frame-0.png-0a2d8a803221ea592f483da0e0c43a31.ctex"
+uid="uid://gp7mnf4f2c7o"
+path="res://.godot/imported/NOR_righton.png-83f03993b6b74c5bc26fb25b54bc0996.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/pixil-frame-0.png"
-dest_files=["res://.godot/imported/pixil-frame-0.png-0a2d8a803221ea592f483da0e0c43a31.ctex"]
+source_file="res://assets/logic_gates/NOR_righton.png"
+dest_files=["res://.godot/imported/NOR_righton.png-83f03993b6b74c5bc26fb25b54bc0996.ctex"]
 
 [params]
 

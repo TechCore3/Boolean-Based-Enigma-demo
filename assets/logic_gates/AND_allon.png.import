@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bjks187dgclow"
-path="res://.godot/imported/leveron.png-5f91c4274d80086434c8f49695d8af5d.ctex"
+uid="uid://4pfeion166we"
+path="res://.godot/imported/AND_allon.png-066dd4ee55c674de0fef7b89168072eb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/leveron.png"
-dest_files=["res://.godot/imported/leveron.png-5f91c4274d80086434c8f49695d8af5d.ctex"]
+source_file="res://assets/logic_gates/AND_allon.png"
+dest_files=["res://.godot/imported/AND_allon.png-066dd4ee55c674de0fef7b89168072eb.ctex"]
 
 [params]
 

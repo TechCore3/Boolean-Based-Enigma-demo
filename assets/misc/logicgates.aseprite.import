@@ -1,0 +1,14 @@
+[remap]
+
+importer="aseprite_wizard.plugin.noop"
+type="PackedDataContainer"
+uid="uid://cebb04sfln26g"
+path="res://.godot/imported/logicgates.aseprite-cfe75953d4f44b1ed2d12ece928b7614.res"
+
+[deps]
+
+source_file="res://assets/misc/logicgates.aseprite"
+dest_files=["res://.godot/imported/logicgates.aseprite-cfe75953d4f44b1ed2d12ece928b7614.res"]
+
+[params]
+

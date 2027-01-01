@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c4hwfr38iemho"
-path="res://.godot/imported/leverneutral.png-e911b27a6fe7c530deff57e855da2735.ctex"
+uid="uid://cw6wgdklvjqda"
+path="res://.godot/imported/NAND_neutral.png-bd7be9cdf668a040c87237f3f4d23d6c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/leverneutral.png"
-dest_files=["res://.godot/imported/leverneutral.png-e911b27a6fe7c530deff57e855da2735.ctex"]
+source_file="res://assets/logic_gates/NAND_neutral.png"
+dest_files=["res://.godot/imported/NAND_neutral.png-bd7be9cdf668a040c87237f3f4d23d6c.ctex"]
 
 [params]
 

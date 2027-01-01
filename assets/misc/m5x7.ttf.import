@@ -3,12 +3,12 @@
 importer="font_data_dynamic"
 type="FontFile"
 uid="uid://w2dewoq0u5jd"
-path="res://.godot/imported/m5x7.ttf-f3d3fe4e6e3486da58d880a7b5ad4f74.fontdata"
+path="res://.godot/imported/m5x7.ttf-1651bb53e259f34090e7081094746103.fontdata"
 
 [deps]
 
-source_file="res://assets/m5x7.ttf"
-dest_files=["res://.godot/imported/m5x7.ttf-f3d3fe4e6e3486da58d880a7b5ad4f74.fontdata"]
+source_file="res://assets/misc/m5x7.ttf"
+dest_files=["res://.godot/imported/m5x7.ttf-1651bb53e259f34090e7081094746103.fontdata"]
 
 [params]
 

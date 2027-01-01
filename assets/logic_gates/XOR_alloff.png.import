@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c2f4gpfux7nmj"
-path="res://.godot/imported/leveroff.png-c0dbe96dd279054bca7083a1f9cc3944.ctex"
+uid="uid://dxcprvmmkws2i"
+path="res://.godot/imported/XOR_alloff.png-5ba09690df634b48d0763ee5593381fe.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/leveroff.png"
-dest_files=["res://.godot/imported/leveroff.png-c0dbe96dd279054bca7083a1f9cc3944.ctex"]
+source_file="res://assets/logic_gates/XOR_alloff.png"
+dest_files=["res://.godot/imported/XOR_alloff.png-5ba09690df634b48d0763ee5593381fe.ctex"]
 
 [params]
 

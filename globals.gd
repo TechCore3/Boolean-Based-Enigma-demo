@@ -1,8 +1,8 @@
 extends Node
 
-const LEVER_ON = preload("res://assets/leveron.png")
-const LEVER_OFF = preload("res://assets/leveroff.png")
-const LEVER_NEUTRAL = preload("res://assets/leverneutral.png")
+const LEVER_ON = preload("res://assets/misc/leveron.png")
+const LEVER_OFF = preload("res://assets/misc/leveroff.png")
+const LEVER_NEUTRAL = preload("res://assets/misc/leverneutral.png")
 
 var current_puzzle: String = ""
 var puzzle_completed: bool = false
@@ -95,3 +95,133 @@ func _wait_for_choice() -> String:
 func _read_file(path: String) -> String:
 	var file = FileAccess.open(path, FileAccess.READ)
 	return file.get_as_text()
+	
+	
+#LOGIC GATE CONSTANTS (theyre like 13 kibibytes total, no issue with loading them all in)
+# AND
+const AND_ALL_OFF = preload("res://assets/logic_gates/AND_alloff.png")
+const AND_ALL_ON = preload("res://assets/logic_gates/AND_allon.png")
+const AND_LEFT_OFF = preload("res://assets/logic_gates/AND_leftoff.png")
+const AND_LEFT_OFF_RIGHT_ON = preload("res://assets/logic_gates/AND_leftoffrighton.png")
+const AND_LEFT_ON = preload("res://assets/logic_gates/AND_lefton.png")
+const AND_LEFT_ON_RIGHT_OFF = preload("res://assets/logic_gates/AND_leftonrightoff.png")
+const AND_NEUTRAL = preload("res://assets/logic_gates/AND_neutral.png")
+const AND_RIGHT_OFF = preload("res://assets/logic_gates/AND_rightoff.png")
+const AND_RIGHT_ON = preload("res://assets/logic_gates/AND_righton.png")
+
+# NAND
+const NAND_ALL_OFF = preload("res://assets/logic_gates/NAND_alloff.png")
+const NAND_ALL_ON = preload("res://assets/logic_gates/NAND_allon.png")
+const NAND_LEFT_OFF = preload("res://assets/logic_gates/NAND_leftoff.png")
+const NAND_LEFT_OFF_RIGHT_ON = preload("res://assets/logic_gates/NAND_leftoffrighton.png")
+const NAND_LEFT_ON = preload("res://assets/logic_gates/NAND_lefton.png")
+const NAND_LEFT_ON_RIGHT_OFF = preload("res://assets/logic_gates/NAND_leftonrightoff.png")
+const NAND_NEUTRAL = preload("res://assets/logic_gates/NAND_neutral.png")
+const NAND_RIGHT_OFF = preload("res://assets/logic_gates/NAND_rightoff.png")
+const NAND_RIGHT_ON = preload("res://assets/logic_gates/NAND_righton.png")
+
+# NOR
+const NOR_ALL_OFF = preload("res://assets/logic_gates/NOR_alloff.png")
+const NOR_ALL_ON = preload("res://assets/logic_gates/NOR_allon.png")
+const NOR_LEFT_OFF = preload("res://assets/logic_gates/NOR_leftoff.png")
+const NOR_LEFT_OFF_RIGHT_ON = preload("res://assets/logic_gates/NOR_leftoffrighton.png")
+const NOR_LEFT_ON = preload("res://assets/logic_gates/NOR_lefton.png")
+const NOR_LEFT_ON_RIGHT_OFF = preload("res://assets/logic_gates/NOR_leftonrightoff.png")
+const NOR_NEUTRAL = preload("res://assets/logic_gates/NOR_neutral.png")
+const NOR_RIGHT_OFF = preload("res://assets/logic_gates/NOR_rightoff.png")
+const NOR_RIGHT_ON = preload("res://assets/logic_gates/NOR_righton.png")
+
+# NOT
+const NOT_ALL_OFF = preload("res://assets/logic_gates/NOT_alloff.png")
+const NOT_ALL_ON = preload("res://assets/logic_gates/NOT_allon.png")
+const NOT_NEUTRAL = preload("res://assets/logic_gates/NOT_neutral.png")
+
+# OR
+const OR_ALL_OFF = preload("res://assets/logic_gates/OR_alloff.png")
+const OR_ALL_ON = preload("res://assets/logic_gates/OR_allon.png")
+const OR_LEFT_OFF = preload("res://assets/logic_gates/OR_leftoff.png")
+const OR_LEFT_OFF_RIGHT_ON = preload("res://assets/logic_gates/OR_leftoffrighton.png")
+const OR_LEFT_ON = preload("res://assets/logic_gates/OR_lefton.png")
+const OR_LEFT_ON_RIGHT_OFF = preload("res://assets/logic_gates/OR_leftonrightoff.png")
+const OR_NEUTRAL = preload("res://assets/logic_gates/OR_neutral.png")
+const OR_RIGHT_OFF = preload("res://assets/logic_gates/OR_rightoff.png")
+const OR_RIGHT_ON = preload("res://assets/logic_gates/OR_righton.png")
+
+# XOR
+const XOR_ALL_OFF = preload("res://assets/logic_gates/XOR_alloff.png")
+const XOR_ALL_ON = preload("res://assets/logic_gates/XOR_allon.png")
+const XOR_LEFT_OFF = preload("res://assets/logic_gates/XOR_leftoff.png")
+const XOR_LEFT_OFF_RIGHT_ON = preload("res://assets/logic_gates/XOR_leftoffrighton.png")
+const XOR_LEFT_ON = preload("res://assets/logic_gates/XOR_lefton.png")
+const XOR_LEFT_ON_RIGHT_OFF = preload("res://assets/logic_gates/XOR_leftonrightoff.png")
+const XOR_NEUTRAL = preload("res://assets/logic_gates/XOR_neutral.png")
+const XOR_RIGHT_OFF = preload("res://assets/logic_gates/XOR_rightoff.png")
+const XOR_RIGHT_ON = preload("res://assets/logic_gates/XOR_righton.png")
+
+
+
+func and_gate(l: Variant, r: Variant) -> Texture2D:
+	match [l, r]:
+		[true, true]:   return AND_ALL_ON
+		[false, false]: return AND_ALL_OFF
+		[true, false]:  return AND_LEFT_ON_RIGHT_OFF
+		[false, true]:  return AND_LEFT_OFF_RIGHT_ON
+		[true, null]:   return AND_LEFT_ON
+		[false, null]:  return AND_LEFT_OFF
+		[null, true]:   return AND_RIGHT_ON
+		[null, false]:  return AND_RIGHT_OFF
+		_:              return AND_NEUTRAL
+
+func nand_gate(l: Variant, r: Variant) -> Texture2D:
+	match [l, r]:
+		[true, true]:   return NAND_ALL_ON
+		[false, false]: return NAND_ALL_OFF
+		[true, false]:  return NAND_LEFT_ON_RIGHT_OFF
+		[false, true]:  return NAND_LEFT_OFF_RIGHT_ON
+		[true, null]:   return NAND_LEFT_ON
+		[false, null]:  return NAND_LEFT_OFF
+		[null, true]:   return NAND_RIGHT_ON
+		[null, false]:  return NAND_RIGHT_OFF
+		_:              return NAND_NEUTRAL
+
+func or_gate(l: Variant, r: Variant) -> Texture2D:
+	match [l, r]:
+		[true, true]:   return OR_ALL_ON
+		[false, false]: return OR_ALL_OFF
+		[true, false]:  return OR_LEFT_ON_RIGHT_OFF
+		[false, true]:  return OR_LEFT_OFF_RIGHT_ON
+		[true, null]:   return OR_LEFT_ON
+		[false, null]:  return OR_LEFT_OFF
+		[null, true]:   return OR_RIGHT_ON
+		[null, false]:  return OR_RIGHT_OFF
+		_:              return OR_NEUTRAL
+
+func nor_gate(l: Variant, r: Variant) -> Texture2D:
+	match [l, r]:
+		[true, true]:   return NOR_ALL_ON
+		[false, false]: return NOR_ALL_OFF
+		[true, false]:  return NOR_LEFT_ON_RIGHT_OFF
+		[false, true]:  return NOR_LEFT_OFF_RIGHT_ON
+		[true, null]:   return NOR_LEFT_ON
+		[false, null]:  return NOR_LEFT_OFF
+		[null, true]:   return NOR_RIGHT_ON
+		[null, false]:  return NOR_RIGHT_OFF
+		_:              return NOR_NEUTRAL
+
+func xor_gate(l: Variant, r: Variant) -> Texture2D:
+	match [l, r]:
+		[true, true]:   return XOR_ALL_ON
+		[false, false]: return XOR_ALL_OFF
+		[true, false]:  return XOR_LEFT_ON_RIGHT_OFF
+		[false, true]:  return XOR_LEFT_OFF_RIGHT_ON
+		[true, null]:   return XOR_LEFT_ON
+		[false, null]:  return XOR_LEFT_OFF
+		[null, true]:   return XOR_RIGHT_ON
+		[null, false]:  return XOR_RIGHT_OFF
+		_:              return XOR_NEUTRAL
+
+func not_gate(i: Variant) -> Texture2D:
+	match i:
+		true:  return NOT_ALL_ON
+		false: return NOT_ALL_OFF
+		_:     return NOT_NEUTRAL
