@@ -17,10 +17,15 @@
 [ext_resource type="Texture2D" uid="uid://uxxxwj6j83nn" path="res://assets/devtextures/24px.svg" id="16_5pxul"]
 [ext_resource type="Script" uid="uid://c7e0k3jkwryce" path="res://scripts/puzzles/demopuzzle.gd" id="16_ait7k"]
 [ext_resource type="Texture2D" uid="uid://c4hwfr38iemho" path="res://assets/misc/leverneutral.png" id="16_fedht"]
+[ext_resource type="Script" uid="uid://dvuet6ex85ybe" path="res://scripts/puzzles/button.gd" id="18_2h3vt"]
 [ext_resource type="Script" uid="uid://bedx7jwkjkg2b" path="res://scripts/puzzles/winner.gd" id="18_4c15r"]
+[ext_resource type="Texture2D" uid="uid://b2q4sbnsoupym" path="res://assets/logic_gates/button2.png" id="18_u3yai"]
 [ext_resource type="Texture2D" uid="uid://dycdj3i725ana" path="res://assets/logic_gates/AND_neutral.png" id="19_42xju"]
 [ext_resource type="Texture2D" uid="uid://cwkspl6ad1nbi" path="res://assets/logic_gates/XOR_neutral.png" id="20_ilwjd"]
 [ext_resource type="Texture2D" uid="uid://bx4u3u6d0w6ya" path="res://assets/misc/wire.svg" id="20_v7sqt"]
+[ext_resource type="Script" uid="uid://wbrdl7x4h0hr" path="res://scripts/puzzles/cube.gd" id="22_fj6e6"]
+[ext_resource type="Texture2D" uid="uid://4lrbgf01kh5v" path="res://assets/misc/cube.svg" id="23_2h3vt"]
+[ext_resource type="Script" uid="uid://bk2xxs8y4ymqx" path="res://scripts/puzzles/cube_pickup.gd" id="25_fj6e6"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4c15r"]
 size = Vector2(21, 27)
@@ -166,7 +171,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_sl4om")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"jump",
 "speed": 10.0
 }, {
@@ -232,7 +237,7 @@ physics_layer_0/collision_mask = 3
 sources/1 = SubResource("TileSetAtlasSource_5pxul")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_v5j5c"]
-size = Vector2(22, 30)
+size = Vector2(16, 5)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_u3yai"]
 texture = ExtResource("20_v7sqt")
@@ -243,23 +248,29 @@ texture_region_size = Vector2i(2, 2)
 tile_size = Vector2i(1, 1)
 sources/1 = SubResource("TileSetAtlasSource_u3yai")
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yjxuc"]
+size = Vector2(15, 15)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u3yai"]
+size = Vector2(88, 81)
+
 [node name="level" type="Node" unique_id=541181274]
 
-[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=1359523655]
-position = Vector2(-24, -44)
+[node name="player" type="CharacterBody2D" parent="." unique_id=1359523655]
+position = Vector2(-14, -40)
 script = ExtResource("1_u52ul")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=266807906]
-position = Vector2(20.5, 47.5)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="player" unique_id=266807906]
+position = Vector2(-0.5, 0.5)
 shape = SubResource("RectangleShape2D_4c15r")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CharacterBody2D" unique_id=1986505802]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="player" unique_id=1986505802]
 z_index = 1
 z_as_relative = false
 texture_filter = 1
-position = Vector2(20, 45)
+position = Vector2(-1, -2)
 sprite_frames = SubResource("SpriteFrames_wp8k7")
-animation = &"idle"
+animation = &"jump"
 metadata/_aseprite_wizard_interface_config_ = {
 "pending_changes": {}
 }
@@ -278,13 +289,13 @@ metadata/_aseprite_wizard_config_ = {
 }
 metadata/_aseprite_wizard_source_file_hash_ = "d019efbb53e165cb16c47ceb6b8514c2"
 
-[node name="wall_right" type="RayCast2D" parent="CharacterBody2D" unique_id=2078878478]
-position = Vector2(12, 46)
+[node name="wall_right" type="RayCast2D" parent="player" unique_id=2078878478]
+position = Vector2(-9, -1)
 target_position = Vector2(20, -1)
 collision_mask = 2
 
-[node name="wall_left" type="RayCast2D" parent="CharacterBody2D" unique_id=1058473882]
-position = Vector2(12, 46)
+[node name="wall_left" type="RayCast2D" parent="player" unique_id=1058473882]
+position = Vector2(-9, -1)
 target_position = Vector2(-3, 0)
 collision_mask = 2
 
@@ -484,21 +495,21 @@ offset_bottom = 7.0
 texture = ExtResource("16_fedht")
 stretch_mode = 2
 
-[node name="lever3" type="Area2D" parent="puzzlemanager/demopuzzle/levers" unique_id=1005228603]
+[node name="button" type="Area2D" parent="puzzlemanager/demopuzzle/levers" unique_id=1005228603]
 position = Vector2(-510, 46)
-script = ExtResource("16_4c15r")
+script = ExtResource("18_2h3vt")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="puzzlemanager/demopuzzle/levers/lever3" unique_id=1758342637]
-position = Vector2(2, 3)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="puzzlemanager/demopuzzle/levers/button" unique_id=1758342637]
+position = Vector2(1, 25.5)
 shape = SubResource("RectangleShape2D_v5j5c")
 
-[node name="TextureRect" type="TextureRect" parent="puzzlemanager/demopuzzle/levers/lever3" unique_id=1887830631]
+[node name="TextureRect" type="TextureRect" parent="puzzlemanager/demopuzzle/levers/button" unique_id=1887830631]
 z_as_relative = false
-offset_left = -2.0
-offset_top = -3.0
-offset_right = 5.0
-offset_bottom = 7.0
-texture = ExtResource("16_fedht")
+offset_left = -9.0
+offset_top = 24.0
+offset_right = 11.0
+offset_bottom = 34.0
+texture = ExtResource("18_u3yai")
 stretch_mode = 2
 
 [node name="instruction" type="Label" parent="puzzlemanager/demopuzzle" unique_id=632350988]
@@ -538,3 +549,25 @@ stretch_mode = 2
 [node name="wires" type="TileMapLayer" parent="." unique_id=1974615875]
 tile_map_data = PackedByteArray("AAAC/ioAAQAAAAAAAAAD/ioAAQAAAAAAAAAE/ioAAQAAAAAAAAAD/ikAAQAAAAAAAAAD/igAAQAAAAAAAAAD/icAAQAAAAAAAAAD/iYAAQAAAAAAAAAD/iUAAQAAAAAAAAAD/iQAAQAAAAAAAAAD/iMAAQAAAAAAAAAD/iIAAQAAAAAAAAAD/iEAAQAAAAAAAAAD/iAAAQAAAAAAAAAD/h8AAQAAAAAAAAB6/isAAQAAAAAAAAB7/isAAQAAAAAAAAB8/isAAQAAAAAAAAB7/ioAAQAAAAAAAAB7/ikAAQAAAAAAAAB7/igAAQAAAAAAAAB7/icAAQAAAAAAAAB7/iYAAQAAAAAAAAB7/iUAAQAAAAAAAAB7/iQAAQAAAAAAAAB7/iMAAQAAAAAAAAB7/iIAAQAAAAAAAAB7/iEAAQAAAAAAAAB7/iAAAQAAAAAAAAB7/h8AAQAAAAAAAAB7/h4AAQAAAAAAAAB7/h0AAQAAAAAAAACw/isAAQAAAAAAAACx/isAAQAAAAAAAACy/isAAQAAAAAAAACx/ioAAQAAAAAAAACx/ikAAQAAAAAAAACx/igAAQAAAAAAAACx/icAAQAAAAAAAACx/iYAAQAAAAAAAACx/iUAAQAAAAAAAACx/iQAAQAAAAAAAACx/iMAAQAAAAAAAACx/iIAAQAAAAAAAACx/iEAAQAAAAAAAACx/iAAAQAAAAAAAACx/h8AAQAAAAAAAACx/h4AAQAAAAAAAACx/h0AAQAAAAAAAACx/hwAAQAAAAAAAACx/hsAAQAAAAAAAACx/hoAAQAAAAAAAACx/hkAAQAAAAAAAACx/hgAAQAAAAAAAACx/hcAAQAAAAAAAACx/hYAAQAAAAAAAACw/hYAAQAAAAAAAACv/hYAAQAAAAAAAACu/hYAAQAAAAAAAACt/hYAAQAAAAAAAACs/hYAAQAAAAAAAACr/hYAAQAAAAAAAACq/hYAAQAAAAAAAACp/hYAAQAAAAAAAACo/hYAAQAAAAAAAACn/hYAAQAAAAAAAACm/hYAAQAAAAAAAACl/hYAAQAAAAAAAACk/hYAAQAAAAAAAACj/hYAAQAAAAAAAACi/hYAAQAAAAAAAACh/hYAAQAAAAAAAACg/hYAAQAAAAAAAACf/hYAAQAAAAAAAACe/hYAAQAAAAAAAACd/hYAAQAAAAAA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")
 tile_set = SubResource("TileSet_4c15r")
+
+[node name="cube" type="CharacterBody2D" parent="." unique_id=749899383]
+position = Vector2(-65, 0)
+script = ExtResource("22_fj6e6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="cube" unique_id=293913303]
+position = Vector2(-2.5, 2.5)
+shape = SubResource("RectangleShape2D_yjxuc")
+
+[node name="TextureRect" type="TextureRect" parent="cube" unique_id=549421321]
+offset_left = -10.0
+offset_top = -5.0
+offset_right = 5.0
+offset_bottom = 10.0
+texture = ExtResource("23_2h3vt")
+
+[node name="Area2D" type="Area2D" parent="cube" unique_id=1102414919]
+script = ExtResource("25_fj6e6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="cube/Area2D" unique_id=1704471953]
+position = Vector2(-3, 2.5)
+shape = SubResource("RectangleShape2D_u3yai")

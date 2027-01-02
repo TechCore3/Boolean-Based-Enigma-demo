@@ -12,7 +12,7 @@ func _process(_a):
 	if not is_locked:
 		lever1 = $levers/lever1._check_value()
 		lever2 = $levers/lever2._check_value()
-		lever3 = $levers/lever3._check_value()
+		lever3 = $levers/button._check_value()
 		$and.texture = Globals.and_gate(lever2, lever1)
 		if lever1 == null and lever2 == null:
 			$xor.texture = Globals.xor_gate(lever3, null)

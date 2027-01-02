@@ -3,7 +3,12 @@ extends Node
 const LEVER_ON = preload("res://assets/misc/leveron.png")
 const LEVER_OFF = preload("res://assets/misc/leveroff.png")
 const LEVER_NEUTRAL = preload("res://assets/misc/leverneutral.png")
+const BUTTON_OFF = preload("res://assets/logic_gates/button2.png") #also used for neutral compatibility
+const BUTTON_ON = preload("res://assets/logic_gates/button1.png")
 
+var is_touching_button = false
+var cube_is_picked_up = false
+var player_dir: String = "none"
 var current_puzzle: String = ""
 var puzzle_completed: bool = false
 #DIALOGUE VARS START

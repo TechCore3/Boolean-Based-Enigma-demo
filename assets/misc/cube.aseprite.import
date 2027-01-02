@@ -1,0 +1,14 @@
+[remap]
+
+importer="aseprite_wizard.plugin.noop"
+type="PackedDataContainer"
+uid="uid://c7i6ymg84uajb"
+path="res://.godot/imported/cube.aseprite-616c01b3861b12942b623bf9eae8ab79.res"
+
+[deps]
+
+source_file="res://assets/misc/cube.aseprite"
+dest_files=["res://.godot/imported/cube.aseprite-616c01b3861b12942b623bf9eae8ab79.res"]
+
+[params]
+

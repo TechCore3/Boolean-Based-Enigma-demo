@@ -19,6 +19,11 @@ func _physics_process(delta):
 	if not climbing:
 		velocity.y += GRAVITY * delta
 	var dir = Input.get_axis("ui_left", "ui_right")
+
+	if dir == 1:
+		Globals.player_dir = "left"
+	elif dir == -1:
+		Globals.player_dir = "right"
 	if is_on_floor() and Input.is_action_just_pressed("jump"):
 		velocity.y = JUMP
 		if dir != 0:
